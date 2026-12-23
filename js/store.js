@@ -22,13 +22,13 @@ let local = load(LK);
 if (!local['l.deviceId']) { local['l.deviceId'] = uid(); localStorage.setItem(LK, JSON.stringify(local)); }
 
 let tSave;
-const persist = () => {
+const flush = () => {
   clearTimeout(tSave);
-  tSave = setTimeout(() => {
-    localStorage.setItem(SK, JSON.stringify(shared));
-    localStorage.setItem(LK, JSON.stringify(local));
-  }, 150);
+  localStorage.setItem(SK, JSON.stringify(shared));
+  localStorage.setItem(LK, JSON.stringify(local));
 };
+const persist = () => { clearTimeout(tSave); tSave = setTimeout(flush, 150); };
+addEventListener?.('pagehide', flush);
 
 export function get(key) {
   if (isLocal(key)) return key in local ? local[key] : DEFAULTS[key];
@@ -41,6 +41,7 @@ export function set(key, value, meta = {}) {
   if (isLocal(key)) local[key] = value;
   else shared[key] = [value, clock.now()];
   persist();
+  if (key.startsWith('l.')) flush(); // e.g. client id: must survive an immediate redirect
   bus.emit('change', [key], meta);
 }
 export function setMany(obj, meta = {}) {

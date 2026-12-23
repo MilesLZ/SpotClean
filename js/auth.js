@@ -24,7 +24,7 @@ export async function beginLogin() {
   const verifier = rand(48);
   const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
   const state = rand(12);
-  localStorage.setItem(VK, JSON.stringify({ verifier, state }));
+  localStorage.setItem(VK, JSON.stringify({ verifier, state, clientId }));
   const q = new URLSearchParams({
     client_id: clientId, response_type: 'code', redirect_uri: redirectUri(), scope: SCOPES,
     code_challenge_method: 'S256', code_challenge: challenge, state,
@@ -32,11 +32,12 @@ export async function beginLogin() {
   location.assign('https://accounts.spotify.com/authorize?' + q);
 }
 
-async function tokenRequest(params) {
+async function tokenRequest(params, clientId = store.get('l.clientId').trim()) {
+  if (!clientId) throw new Error('Client ID missing. Paste it again and press Connect.');
   const res = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ client_id: store.get('l.clientId').trim(), ...params }),
+    body: new URLSearchParams({ client_id: clientId, ...params }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error_description || data.error || 'Token request failed');
@@ -62,9 +63,10 @@ export async function handleCallback() {
     history.replaceState({}, '', redirectUri());
     if (!saved || saved.state !== p.get('state')) throw new Error('Login state mismatch, please try again.');
     localStorage.removeItem(VK);
+    if (saved.clientId) store.set('l.clientId', saved.clientId);
     const data = await tokenRequest({
       grant_type: 'authorization_code', code: p.get('code'), redirect_uri: redirectUri(), code_verifier: saved.verifier,
-    });
+    }, saved.clientId);
     saveTokens(data);
   }
   return isLoggedIn() ? 'logged-in' : 'logged-out';
