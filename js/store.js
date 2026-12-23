@@ -28,7 +28,7 @@ const flush = () => {
   localStorage.setItem(LK, JSON.stringify(local));
 };
 const persist = () => { clearTimeout(tSave); tSave = setTimeout(flush, 150); };
-addEventListener?.('pagehide', flush);
+globalThis.addEventListener?.('pagehide', flush);
 
 export function get(key) {
   if (isLocal(key)) return key in local ? local[key] : DEFAULTS[key];
