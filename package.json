@@ -1,0 +1,11 @@
+{
+  "name": "spotclean",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Banish, keep and sample songs on top of Spotify. Static PWA, no build step.",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test test/engine.test.js"
+  }
+}

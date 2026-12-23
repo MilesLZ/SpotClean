@@ -1,0 +1,25 @@
+{
+  "name": "SpotClean",
+  "short_name": "SpotClean",
+  "description": "Banish, keep and sample songs on top of Spotify.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1233",
+  "theme_color": "#0b1233",
+  "launch_handler": { "client_mode": "focus-existing" },
+  "protocol_handlers": [{ "protocol": "web+spotclean", "url": "./?url=%s" }],
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Keep", "url": "./?do=keep", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Banish", "url": "./?do=banish", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Toggle Flight", "url": "./?do=flight", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Undo", "url": "./?do=undo", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

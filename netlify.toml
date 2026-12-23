@@ -1,0 +1,14 @@
+# No build step: Netlify just serves the repo root as-is.
+[build]
+  publish = "."
+
+# Make sure phones/computers pick up new versions quickly.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
