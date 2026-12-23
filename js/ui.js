@@ -150,7 +150,7 @@ const TILES = [
 function tileEl(def) {
   const [m1, m2] = TILE_FOR[def.id];
   const lbl = h('span', { class: 'lbl' }, def.label, h('small', null, ''));
-  const b = h('button', { class: 'tile', dataset: { tile: def.id }, style: { '--i': def.i, '--m1': `var(--m-${m1})`, '--m2': `var(--m-${m2})` } }, h('span', { class: 'fill' }), lbl);
+  const b = h('button', { class: 'tile', dataset: { tile: def.id, rot: String(def.i % 4) }, style: { '--i': def.i, '--m1': `var(--m-${m1})`, '--m2': `var(--m-${m2})` } }, h('span', { class: 'fill' }), lbl);
   if (def.id === 'banish') {
     installHold(b, () => { buzz([20, 40, 20]); ctx.run('banish', 'hold'); }, () => ctx.run('banish', 'button'));
   } else {
@@ -158,7 +158,7 @@ function tileEl(def) {
   }
   refs[def.id] = { b, sub: lbl.querySelector('small') };
   if (def.split) {
-    const caret = h('button', { class: 'tile caret', 'aria-label': 'Choose playlists', style: { '--i': def.i, animation: 'none' }, onclick: () => ctx.run('enlistMenu', 'button') }, '▾');
+    const caret = h('button', { class: 'tile caret', dataset: { rot: '2' }, 'aria-label': 'Choose playlists', style: { '--i': def.i, animation: 'none' }, onclick: () => ctx.run('enlistMenu', 'button') }, '▾');
     return h('div', { class: 'split', dataset: { tile: 'enlist-wrap' } }, b, caret);
   }
   return b;

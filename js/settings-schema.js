@@ -146,7 +146,8 @@ export const SCHEMA = [
   // ---- Look
   S('ui.theme', 'look', 'Theme', 'select', 'night', { options: [{ v: 'night', l: 'Night azulejo' }, { v: 'paper', l: 'Paper' }] }),
   S('ui.palette', 'look', 'Ink palette', 'select', 'azulejo', {
-    options: [{ v: 'azulejo', l: 'Azulejo (cobalt, teal, pink, amber)' }, { v: 'fiesta', l: 'Fiesta (pink, orange, yellow, red)' },
+    options: [{ v: 'azulejo', l: 'Azulejo (cobalt, teal, pink, amber)' }, { v: 'prism', l: 'Prism (orange, magenta, violet, yellow)' },
+      { v: 'verdant', l: 'Verdant (green, aqua, pink, lime)' }, { v: 'ember', l: 'Ember (red, magenta, plum, gold)' }, { v: 'fiesta', l: 'Fiesta (pink, orange, yellow, red)' },
       { v: 'marine', l: 'Marine (blue, cyan, green, violet)' }, { v: 'nocturne', l: 'Nocturne (violet, blue, pink, teal)' }],
     keywords: 'colors gradient risograph' }),
   S('ui.driftSec', 'look', 'Color drift cycle', 'number', 120, { min: 20, max: 600, step: 10, unit: 's', keywords: 'speed animation gradient' }),
