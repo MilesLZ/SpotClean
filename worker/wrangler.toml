@@ -1,0 +1,15 @@
+name = "spotclean-sync"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+# Optional: lock CORS to your hosted app, e.g. "https://you.github.io"
+# [vars]
+# ALLOWED_ORIGIN = "https://you.github.io"
+
+[[durable_objects.bindings]]
+name = "SYNC"
+class_name = "SyncDoc"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SyncDoc"]
