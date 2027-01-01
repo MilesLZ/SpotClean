@@ -11,7 +11,8 @@ import { TILE_FOR } from './tiles.js';
 import { ACTIONS } from './settings-schema.js';
 import { h, $, fmtTime, artistNames, clamp, buzz } from './util.js';
 
-const I = {
+export const I = {
+  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="6" y="4" width="13" height="17" rx="2.5" transform="rotate(8 12 12)"/><rect x="4" y="3" width="13" height="17" rx="2.5" transform="rotate(-6 10 11)"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
   pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
   next: '<svg viewBox="0 0 24 24"><path d="M6 6l9 6-9 6zM16 6h2v12h-2z"/></svg>',
@@ -197,7 +198,8 @@ export function buildMain(c) {
     h('div', { class: 'brand' }, h('b', null, 'SpotClean')),
     refs.deviceBtn,
     h('button', { class: 'ibtn', 'aria-label': 'Sync status', title: 'Sync', onclick: () => toast(syncText()) }, refs.syncDot),
-    h('button', { class: 'ibtn', 'aria-label': 'Shortcut help', onclick: openHelp, html: I.help }),
+    h('button', { class: 'ibtn', 'aria-label': 'Swipe mode', onclick: () => ctx.run('swipemode', 'button'), html: I.cards }),
+    h('button', { class: 'ibtn helpbtn', 'aria-label': 'Shortcut help', onclick: openHelp, html: I.help }),
     h('button', { class: 'ibtn', 'aria-label': 'Settings', onclick: c.openSettings, html: I.gear }),
     h('button', { class: 'ibtn power', 'aria-label': 'Turn SpotClean off', onclick: () => ctx.run('power', 'button'), html: I.power }));
 

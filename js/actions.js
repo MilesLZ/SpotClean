@@ -97,7 +97,7 @@ async function enlistQuickInner(t) {
 }
 
 /** Returns false if there are no quick targets (caller should open the checklist). */
-export async function enlistQuick() {
+export async function enlistQuick({ skip } = {}) {
   const t = cur(); if (!t) return true;
   if (!store.get('enlist.quick').length) return false;
   await wrap('Enlist', async () => {
@@ -106,7 +106,7 @@ export async function enlistQuick() {
     const entry = store.pushUndo({ type: 'enlist', track: slim(t), added, removed: [] });
     toast(`Enlisted to ${names(added)}`, { undo: entry.id, kind: 'enlist' });
     actions.emit('done', 'enlist', { track: t });
-    if (!ctx.session && store.get('enlist.skipAfter')) await P.next();
+    if (skipDefault(skip, 'enlist.skipAfter')) await P.next();
   });
   return true;
 }

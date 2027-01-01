@@ -302,3 +302,36 @@ main { overflow-x: hidden; } main > *, .col-r > *, .meta { min-width: 0; } .chip
   background-blend-mode: soft-light, normal, normal, normal; background-color: var(--ink3);
 }
 [data-motion=off] .tile.on { filter: saturate(1.4); }
+
+/* ---------- swipe mode */
+.swipemode { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column; gap: 8px; isolation: isolate;
+  padding: calc(10px + var(--safe-t)) 14px calc(14px + var(--safe-b)); max-width: 640px; margin: 0 auto; }
+.swipemode::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .22; background: linear-gradient(var(--ang), var(--ink), var(--ink2));
+  -webkit-mask: var(--m-star) 0 0 / 64px 64px; mask: var(--m-star) 0 0 / 64px 64px; }
+@media (min-width: 700px) { .swipemode { border-inline: 2px solid var(--line); } }
+.sm-top { display: flex; align-items: center; gap: 10px; } .sm-top b { font: 900 22px Georgia, serif; font-style: italic; margin-right: auto; }
+.sm-status { min-height: 22px; text-align: center; font-weight: 900; color: var(--c4); letter-spacing: .4px; }
+.sm-status.decide { font: 900 22px Georgia, serif; font-style: italic; color: var(--cream); }
+.sm-stage { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; }
+.sm-card { position: relative; width: min(100%, calc(100dvh - 330px), 460px); border-radius: 28px; border: 3px solid var(--cream); padding: 12px; touch-action: none; cursor: grab; will-change: transform;
+  background-color: var(--cream);
+  background-image: var(--noise), radial-gradient(60% 120% at var(--px) 40%, var(--ink), transparent 72%), radial-gradient(55% 120% at calc(100% - var(--px)) 60%, var(--ink2), transparent 74%), linear-gradient(100deg, var(--ink4), var(--ink3));
+  background-blend-mode: soft-light, normal, normal, normal; box-shadow: 5px 7px 0 color-mix(in srgb, var(--ink2) 85%, #000 15%); }
+.sm-art { aspect-ratio: 1; border-radius: 18px; overflow: hidden; border: 3px solid var(--cream); background: var(--surface); }
+.sm-art img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
+.sm-plate { margin: -26px 8px 0; position: relative; background: var(--cream); color: var(--ink-dark); border: 2px solid var(--ink-dark); border-radius: 16px; padding: 8px 12px 10px; text-align: center; transform: rotate(-1deg); }
+.sm-plate .title { font-size: 20px; -webkit-line-clamp: 1; } .sm-plate .sub { color: #4a4f7c; margin-top: 2px; }
+.sm-chips { display: flex; gap: 6px; justify-content: center; overflow-x: auto; margin-top: 6px; scrollbar-width: none; }
+.sm-chips .chip { min-height: 30px; padding: 0 10px; font-size: 12px; flex: none; } .sm-none { font-size: 12px; font-weight: 800; color: #6a6f9c; }
+.sm-stamp { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; border-radius: 28px;
+  font: 900 44px Georgia, serif; font-style: italic; color: #fff; text-shadow: 0 3px 0 #0008; letter-spacing: 1px; text-align: center; }
+.sm-stamp.show { opacity: calc(var(--f, 0) * 1.1); } .sm-stamp.ready { text-shadow: 0 0 22px #fff, 0 3px 0 #0008; }
+.sm-stamp.good { background: color-mix(in srgb, var(--c2) 55%, transparent); } .sm-stamp.bad { background: color-mix(in srgb, #ff2d55 60%, transparent); }
+.sm-stamp.neutral { background: color-mix(in srgb, var(--c1) 55%, transparent); }
+.sm-edge { position: absolute; font-weight: 900; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); pointer-events: none; white-space: nowrap; }
+.sm-edge:empty { display: none; } .sm-edge.good { color: var(--c2); } .sm-edge.bad { color: #ff7b93; }
+.e-left { left: 0; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left top; margin-left: 2px; }
+.e-right { right: 0; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: right top; }
+.e-up { top: 0; left: 50%; transform: translateX(-50%); } .e-down { bottom: 0; left: 50%; transform: translateX(-50%); }
+.sm-bottom { display: grid; gap: 6px; } .cbtn:disabled { opacity: .35; }
+@media (max-width: 520px) { .helpbtn { display: none; } }
