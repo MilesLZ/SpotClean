@@ -1,8 +1,8 @@
 // App-shell cache: the app opens instantly/offline; Spotify and sync calls always go to the network.
-const CACHE = 'spotclean-v1';
+const CACHE = 'spotclean-v2';
 const SHELL = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg',
   'js/main.js', 'js/util.js', 'js/merge.js', 'js/store.js', 'js/settings-schema.js', 'js/auth.js', 'js/spotify.js', 'js/player.js',
-  'js/library.js', 'js/actions.js', 'js/engine.js', 'js/sync.js', 'js/input.js', 'js/tiles.js', 'js/ui.js', 'js/settings-ui.js'];
+  'js/library.js', 'js/actions.js', 'js/engine.js', 'js/sync.js', 'js/input.js', 'js/tiles.js', 'js/ui.js', 'js/swipemode.js', 'js/settings-ui.js'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

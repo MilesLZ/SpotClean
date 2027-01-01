@@ -6,6 +6,7 @@ import * as A from './actions.js';
 import * as E from './engine.js';
 import * as sync from './sync.js';
 import * as UI from './ui.js';
+import * as SM from './swipemode.js';
 import { openSettings } from './settings-ui.js';
 import { installKeys, installDeepLinks, setDispatcher } from './input.js';
 import { installTiles } from './tiles.js';
@@ -70,7 +71,8 @@ function run(action, source = 'button') {
   const modal = !!document.querySelector('.scrim, .settings');
   if (modal && source === 'key' && !['escape', 'help', 'power', 'undo'].includes(action)) return;
   switch (action) {
-    case 'escape': if (!UI.closeTop() && settingsEl?.isConnected) settingsEl.close(); break;
+    case 'escape': if (!UI.closeTop()) { if (settingsEl?.isConnected) settingsEl.close(); else SM.close(); } break;
+    case 'swipemode': if (SM.isOpen()) SM.close(); else SM.open({ run, setFlight, openEnlist: UI.openEnlist, openSettings: showSettings }); break;
     case 'playpause': P.toggle(); break;
     case 'next': P.next(); break;
     case 'prev': P.prev(); break;
@@ -103,9 +105,10 @@ function togglePower() {
   store.set('x.power', on);
   if (!on) setFlight(false);
 }
-function showSettings() {
-  if (settingsEl?.isConnected) { settingsEl.close(); return; }
-  settingsEl = openSettings({ toast: UI.toast, onClose: () => UI.render() });
+function showSettings(focus) {
+  const f = typeof focus === 'string' ? focus : undefined;
+  if (settingsEl?.isConnected) { settingsEl.close(); if (!f) return; }
+  settingsEl = openSettings({ toast: UI.toast, onClose: () => UI.render(), focus: f });
 }
 
 // ---------- boot
@@ -122,7 +125,7 @@ async function boot() {
 }
 
 function mountMain() {
-  mainRoot = UI.buildMain({ run, openSettings: showSettings });
+  mainRoot = UI.buildMain({ run, openSettings: () => showSettings() });
   app.replaceChildren(mainRoot);
   setDispatcher(run);
   installKeys();
@@ -162,7 +165,7 @@ async function boot2() {
 
 function applyPower() {
   const on = store.get('x.power');
-  if (on) P.startPolling(); else { P.stopPolling(); E.stop(); }
+  if (on) P.startPolling(); else { P.stopPolling(); E.stop(); SM.close(); }
   document.body.classList.toggle('is-off', !on);
 }
 

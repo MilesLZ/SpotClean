@@ -9,6 +9,7 @@ export const GROUPS = [
   { id: 'taster', title: 'Taster', blurb: 'One-song maybe-mode.' },
   { id: 'playback', title: 'Playback & library', blurb: 'Polling, library scanning, undo.' },
   { id: 'gestures', title: 'Swipes', blurb: 'Swipe the album art. Per device.' },
+  { id: 'swipemode', title: 'Swipe mode', blurb: 'Full-screen card mode. Per device.' },
   { id: 'keys', title: 'Keyboard shortcuts', blurb: 'Click a binding to record a new key.' },
   { id: 'look', title: 'Look & feel', blurb: 'Tiles, inks, motion, haptics.' },
   { id: 'sync', title: 'Sync & device', blurb: 'Keep phone and computers in step.' },
@@ -26,6 +27,7 @@ export const ACTIONS = [
   { id: 'flight', label: 'Flight on/off' },
   { id: 'taster', label: 'Taster' },
   { id: 'undo', label: 'Undo' },
+  { id: 'swipemode', label: 'Swipe mode on/off' },
   { id: 'shuffle', label: 'Shuffle on/off' },
   { id: 'repeat', label: 'Cycle repeat' },
   { id: 'seekFwd', label: 'Seek +10s' },
@@ -41,7 +43,7 @@ export const ACTIONS = [
 export const DEFAULT_KEYS = {
   playpause: 'space', next: 'n,arrowright', prev: 'p,arrowleft', keep: 'k', banish: 'x',
   enlist: 'e', enlistMenu: 'shift+e', flight: 'f', taster: 't', undo: 'u,ctrl+z,meta+z',
-  shuffle: 's', repeat: 'r', seekFwd: 'shift+arrowright', seekBack: 'shift+arrowleft',
+  swipemode: 'w', shuffle: 's', repeat: 'r', seekFwd: 'shift+arrowright', seekBack: 'shift+arrowleft',
   full: 'l', replay: 'y', power: 'o', devices: 'd', settings: ',', help: '?,h',
 };
 
@@ -138,6 +140,24 @@ export const SCHEMA = [
   S('swipe.down', 'gestures', 'Swipe down', 'action', 'none', { local: true,
     info: 'Destructive actions (Banish) always ask for confirmation, even from a swipe.' }),
   S('swipe.threshold', 'gestures', 'Distance needed', 'number', 90, { local: true, min: 40, max: 220, step: 5, unit: 'px' }),
+
+  // ---- Swipe mode (local)
+  S('swipemode.play', 'swipemode', 'How songs play', 'select', 'normal', { local: true,
+    options: [{ v: 'normal', l: 'Play normally' }, { v: 'start', l: 'Start each song partway in' }, { v: 'flight', l: 'Sample with Flight (snippets, then decide)' }],
+    info: 'Normal: the song just plays and you swipe whenever. Partway: each new song jumps ahead to the spot below. Flight: plays short samples and waits for your swipe, and turns Flight off again when you leave the mode.',
+    keywords: 'preview snippets maybe' }),
+  S('swipemode.startAt', 'swipemode', 'Jump to', 'number', 35, { local: true, min: 0, max: 90, step: 5, unit: '% of the song', enabledWhen: ['swipemode.play', 'start'] }),
+  S('swipemode.right', 'swipemode', 'Swipe right', 'action', 'keep', { local: true }),
+  S('swipemode.left', 'swipemode', 'Swipe left', 'action', 'next', { local: true }),
+  S('swipemode.up', 'swipemode', 'Swipe up', 'action', 'enlist', { local: true }),
+  S('swipemode.down', 'swipemode', 'Swipe down', 'action', 'none', { local: true }),
+  S('swipemode.advance', 'swipemode', 'Go to the next song after Keep / Enlist / Banish', 'toggle', true, { local: true,
+    info: 'Turn off to stay on the same song after the action.' }),
+  S('swipemode.banishConfirm', 'swipemode', 'Banish by swipe', 'select', 'confirm', { local: true,
+    options: [{ v: 'confirm', l: 'Ask me to confirm' }, { v: 'undo', l: 'Do it right away (with an Undo button)' }],
+    info: 'Only matters if you assign Banish to a swipe direction.' }),
+  S('swipemode.threshold', 'swipemode', 'Distance needed', 'number', 110, { local: true, min: 60, max: 260, step: 5, unit: 'px' }),
+  S('swipemode.chips', 'swipemode', 'Show playlist chips on the card', 'toggle', true, { local: true }),
 
   // ---- Keys
   ...ACTIONS.filter((a) => DEFAULT_KEYS[a.id] !== undefined).map((a) =>
